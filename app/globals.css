@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm, modern palette — claymorphism-friendly */
+  --color-ink: #1c1917;        /* stone-900 */
+  --color-ink-soft: #44403c;   /* stone-700 */
+  --color-muted: #78716c;      /* stone-500 */
+  --color-cream: #faf7f2;      /* page background */
+  --color-cream-2: #f3ede1;    /* section background */
+  --color-sand: #e7e2d4;       /* borders */
+  --color-clay: #d6c8a8;       /* soft accent */
+  --color-brand: #c2410c;      /* primary — burnt orange */
+  --color-brand-2: #ea580c;    /* primary hover */
+  --color-leaf: #3f6b3a;       /* secondary accent */
+
+  --font-display: var(--font-display), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Soft claymorphic card */
+.clay {
+  background: linear-gradient(180deg, #ffffff 0%, #fbf6ec 100%);
+  border: 1px solid rgba(28, 25, 23, 0.06);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 10px 30px -12px rgba(28, 25, 23, 0.18),
+    0 4px 10px -6px rgba(28, 25, 23, 0.08);
+  border-radius: 1.25rem;
+}
+
+.clay-soft {
+  background: linear-gradient(180deg, #fffdf8 0%, #f7f0e1 100%);
+  border: 1px solid rgba(28, 25, 23, 0.05);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 8px 24px -14px rgba(28, 25, 23, 0.16);
+  border-radius: 1rem;
+}
+
+/* Decorative grain */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(28, 25, 23, 0.05) 1px,
+    transparent 1px
+  );
+  background-size: 3px 3px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  opacity: 0.5;
+}
+
+/* Subtle display heading kerning */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Fluid display scale — comfortable on phones, substantial on 2K/4K */
+.display-xl {
+  font-size: clamp(2.75rem, 1.6vw + 2.2rem, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.display-lg {
+  font-size: clamp(2rem, 1vw + 1.7rem, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+.display-md {
+  font-size: clamp(1.25rem, 0.4vw + 1.1rem, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.body-lg {
+  font-size: clamp(1.0625rem, 0.2vw + 1rem, 1.25rem);
+  line-height: 1.6;
+}
+
+/* Form controls */
+.field {
+  width: 100%;
+  background: #fffdf8;
+  border: 1px solid var(--color-sand);
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+.field::placeholder {
+  color: #a8a29e;
+}
+
+/* Honeypot — must stay hidden from humans and screen readers */
+.hp {
+  position: absolute !important;
+  left: -10000px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
